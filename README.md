@@ -1,196 +1,129 @@
-\# Dashboard Power BI : analyse des ventes (AdventureWorks)
-
-
-
-Dashboard Power BI d'analyse des ventes d'une entreprise de vélos, d'accessoires et de vêtements : chiffre d'affaires, profit, commandes, retours, produits les plus vendus et répartition géographique.
-
-
-
-> \*\*Contexte\*\* : projet d'apprentissage réalisé à partir d'un cours Power BI disponible sur YouTube. Données : jeu d'exemple AdventureWorks (Microsoft).
-
-
-
-\## Aperçu du dashboard
-
-
-
-!\[Dashboard](screenshots/dashboard.png)
-
-
-
-Le rapport contient :
-
-\- un filtre de dates (de janvier 2015 à juin 2017) et des filtres par pays ;
-
-\- les KPI \*\*Total Revenue\*\*, \*\*Total Order\*\* et \*\*Total Profit\*\* ;
-
-\- des indicateurs du mois précédent avec leur objectif (chiffre d'affaires, commandes, retours) ;
-
-\- le meilleur produit par nombre de commandes et par chiffre d'affaires ;
-
-\- une jauge de chiffre d'affaires par rapport à l'objectif ;
-
-\- une carte géographique des ventes ;
-
-\- un tableau des produits avec le nombre de commandes et le taux de retour ;
-
-\- les commandes par catégorie et par sous-catégorie.
-
-
-
-\## Technologies
-
-
-
-\- \*\*Power BI Desktop\*\* : modélisation et visualisation
-
-\- \*\*Power Query\*\* : import et préparation des données
-
-\- \*\*DAX\*\* : mesures et table calculée
-
-
-
-\## Données
-
-
-
-| Fichier | Contenu |
-
-|---|---|
-
-| `Sales.csv` | Lignes de commandes (environ 56 000) : dates, produit, client, zone, quantité |
-
-| `Customers.csv` | Clients (environ 18 000) |
-
-| `Products.csv` | Produits, coût et prix |
-
-| `Product\_Categories.csv` | Catégories de produits |
-
-| `Product\_Subcategories.csv` | Sous-catégories de produits |
-
-| `Returns.csv` | Retours de produits (environ 1 800) |
-
-| `Locales.csv` | Zones de vente et pays |
-
-| `Calendar.csv` | Table de dates (du 01/01/2015 au 30/06/2017) |
-
-
-
-Les données sont des données d'exemple fictives.
-
-
-
-\## Modèle de données
-
-
-
-!\[Modèle de données](docs/Data\_Model.png)
-
-
-
-Le modèle est un \*\*modèle en flocon\*\* (snowflake) :
-
-\- \*\*Tables de faits\*\* : `Sales` et `Returns`
-
-\- \*\*Dimensions\*\* : `Customers`, `Products`, `Locales`, `Calendar`
-
-\- \*\*Hiérarchie produits\*\* : `Products` → `Product\_Subcategories` → `Product\_Categories`
-
-\- Les relations sont de type un-à-plusieurs.
-
-
-
-\## Mesures DAX
-
-
-
-```dax
-
-Total Order = DISTINCTCOUNT(Sales\[OrderNumber])
-
-
-
-Total Revenue = SUMX(Sales, Sales\[OrderQuantity] \* RELATED(Products\[ProductPrice]))
-
-
-
-Total Cost = SUMX(Sales, Sales\[OrderQuantity] \* RELATED(Products\[ProductCost]))
-
-
-
-Total Profit = \[Total Revenue] - \[Total Cost]
-
-```
-
-
-
-\### Table calculée
-
-
-
-```dax
-
-VIP CUSTOMER = FILTER(Customers, AND(Customers\[AnnualIncome] > 130000, Customers\[HomeOwner] = "Y"))
-
-```
-
-
-
-Cette table isole les clients à haut revenu (plus de 130 000 $ par an) qui sont propriétaires de leur logement, pour analyser le segment premium. Elle n'est reliée à aucune autre table.
-
-
-
-\## Structure du dépôt
-
-
-
-```
-
+Sales Performance Dashboard | Power BI
+An interactive Business Intelligence project built with Microsoft Power BI Desktop to analyze sales performance, product trends, profitability, and product returns using the Adventure Works sample dataset.
+Project Overview
+This project transforms sales and returns data into an interactive dashboard designed to monitor business performance and explore the factors contributing to revenue and profitability.
+
+The report brings together high-level KPIs, product rankings, category and subcategory analysis, geographical distribution, and return-rate information. Users can explore the results over time and across different countries.
+Dashboard Preview
+
+The screenshot illustrates one report view. KPI values and rankings may change when report filters are applied.
+Key Performance Indicators
+The dashboard highlights three main business indicators:
+KPI	Value shown in the dashboard preview
+Total Revenue	24.91M
+Total Orders	25,164
+Total Profit	10,457,715.43
+The report also includes previous-month comparisons and target tracking for revenue, orders, and return rate.
+Business Questions
+The dashboard helps explore questions such as:
+- What is the overall revenue, order volume, and profit?
+- How does recent monthly performance compare with its target?
+- Which products generate the highest order volume?
+- Which products generate the highest revenue?
+- How are orders distributed across product categories and subcategories?
+- Which products have higher return rates?
+- How are sales distributed across countries?
+Dashboard Components
+1. Sales Overview
+- Total revenue, total orders, and total profit.
+- Date range selection.
+- Country filters.
+- Previous-month indicators and target comparisons.
+- Revenue target gauge.
+2. Product Performance
+- Product ranking by order volume.
+- Top product by order volume.
+- Top product by revenue.
+- Product-level return-rate information.
+3. Category and Subcategory Analysis
+- Order distribution across product categories.
+- Order distribution across product subcategories.
+- Comparison of product groups.
+4. Geographical Analysis
+- Map showing sales distribution across geographical areas.
+- Country selection to explore performance by market.
+Data Model
+
+The Power BI model combines sales and returns information with customer, product, date, and geographical context.
+
+The model contains the following tables:
+Table	Role in the analysis
+Sales	Sales transactions, order dates, products, customers, and quantities.
+Returns	Returned product quantities and return dates.
+Customers	Customer attributes and segmentation information.
+Products	Product details, costs, and selling prices.
+Product_Categories	Product category information.
+Product_Subcategories	Product subcategory information.
+Calendar	Date dimension used for time-based analysis.
+Locales	Geographical sales information, including country.
+Measure	Dedicated table used to organize report measures.
+VIP CUSTOMER	Calculated customer table included in the model.
+The product hierarchy is represented through product, subcategory, and category tables. Relationships connect the relevant tables to support analysis across the report.
+Data Sources
+The project uses the CSV files stored in the data/ directory:
+File	Description
+Sales.csv	Sales transaction records.
+Returns.csv	Product return records.
+Customers.csv	Customer information.
+Products.csv	Product information, including cost and price.
+Product_Categories.csv	Product categories.
+Product_Subcategories.csv	Product subcategories and their category keys.
+Calendar.csv	Calendar dates.
+Locales.csv	Country and sales-location information.
+The data is based on the Adventure Works sample business scenario and is intended for learning and portfolio demonstration.
+Tools and Technologies
+Technology	Use
+Microsoft Power BI Desktop	Data modeling and interactive report development.
+Power Query	Data import, preparation, and transformation.
+DAX	Measures and calculated tables.
+CSV	Source data format.
+Repository Structure
 ventes-powerbi-dashboard/
-
-├── data/          # fichiers CSV
-
-├── docs/          # schéma du modèle de données
-
-├── powerbi/       # fichier Power BI (.pbix)
-
-├── screenshots/   # capture du dashboard
-
+│
+├── data/
+│   ├── Calendar.csv
+│   ├── Customers.csv
+│   ├── Locales.csv
+│   ├── Products.csv
+│   ├── Product_Categories.csv
+│   ├── Product_Subcategories.csv
+│   ├── Returns.csv
+│   └── Sales.csv
+│
+├── docs/
+│   └── Data_Model.png
+│
+├── powerbi/
+│   └── MyProject.pbix
+│
+├── screenshots/
+│   └── dashboard.png
+│
+├── .gitignore
 └── README.md
+How to Open the Report
+1. Install Microsoft Power BI Desktop.
+2. Clone or download this repository.
+3. Open powerbi/MyProject.pbix in Power BI Desktop.
+4. If Power BI reports that a data source cannot be found, update the source paths to the CSV files in the repository's data/ directory.
+5. Refresh the data if necessary.
+Note: GitHub can display this README and the dashboard screenshots, but it cannot render a .pbix report as an interactive dashboard. Open the Power BI file in Power BI Desktop to interact with the report.
 
-```
-
-
-
-\## Ouvrir le projet
-
-
-
-1\. Installer \[Power BI Desktop](https://powerbi.microsoft.com/desktop/) (Windows).
-
-2\. Télécharger le dépôt (\*\*Code\*\* > \*\*Download ZIP\*\*) et le décompresser.
-
-3\. Ouvrir `powerbi/MyProject.pbix`.
-
-4\. Pour actualiser les données : \*\*Fichier\*\* > \*\*Options et paramètres\*\* > \*\*Paramètres de la source de données\*\*, puis modifier le chemin de chaque source vers le dossier `data/`.
-
-
-
-\## Pistes d'amélioration
-
-
-
-\- Ajouter une page dédiée aux retours et une page dédiée aux clients (dont le segment VIP).
-
-\- Ajouter des mesures : panier moyen, évolution annuelle (YoY).
-
-\- Enregistrer le projet au format PBIP pour suivre les changements avec Git.
-
-
-
-\## Auteur
-
-
-
-RAGUIG Ismail : \[GitHub](https://github.com/Ismail7811)
-
+Skills Demonstrated
+- Business Intelligence and sales analysis
+- Data preparation and transformation with Power Query
+- Data modeling and table relationships
+- DAX measures and calculated tables
+- KPI monitoring and target comparison
+- Product and category performance analysis
+- Return-rate analysis
+- Geographical data visualization
+- Interactive dashboard design and data storytelling
+Author
+Ismail Raguig
+Computer Engineering Student | Business Intelligence & Data Science
+- GitHub: Ismail7811
+- Project: Sales Performance Dashboard – Power BI
+Acknowledgements
+This is an educational portfolio project developed for learning and practicing Business Intelligence and Power BI. The data is based on the Adventure Works sample business scenario.
+Created for educational and portfolio purposes.
