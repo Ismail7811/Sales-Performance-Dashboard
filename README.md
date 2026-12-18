@@ -119,7 +119,7 @@ The data is based on the Adventure Works sample business scenario and is intende
 ## Repository Structure
 
 ```text
-ventes-powerbi-dashboard/
+Sales-Performance-Dashboard/
 │
 ├── data/
 │   ├── Calendar.csv
