@@ -1,12 +1,12 @@
-Sales Performance Dashboard | Power BI
+# Sales Performance Dashboard | Power BI
 An interactive Business Intelligence project built with Microsoft Power BI Desktop to analyze sales performance, product trends, profitability, and product returns using the Adventure Works sample dataset.
-Project Overview
+## Project Overview
 This project transforms sales and returns data into an interactive dashboard designed to monitor business performance and explore the factors contributing to revenue and profitability.
 The report brings together high-level KPIs, product rankings, category and subcategory analysis, geographical distribution, and return-rate information. Users can explore the results over time and across different countries.
-Dashboard Preview
+## Dashboard Preview
 ![Sales Performance Dashboard](screenshots/dashboard.png)
 The screenshot illustrates one report view. KPI values and rankings may change when report filters are applied.
-Key Performance Indicators
+## Key Performance Indicators
 The dashboard highlights three main business indicators:
 KPI	Value shown in the dashboard preview
 Total Revenue	24.91M
